@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="260" viewBox="0 0 1280 260" role="img" aria-label="05 · Bulk capture: Scrolls the whole library and saves it all with a spreadsheet.">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#20211F" stroke-opacity=".045"/>
+    </pattern>
+    <radialGradient id="fade" cx=".5" cy="0" r="1"><stop offset=".2" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="gridmask"><rect width="1280" height="260" fill="url(#fade)"/></mask>
+    <filter id="lift" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#20211F" flood-opacity=".10"/></filter>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".82"/><stop offset="1" stop-color="#fff" stop-opacity=".58"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5664FF"/><stop offset="1" stop-color="#3340F0"/></linearGradient>
+    <style>
+      .sans { font-family: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; }
+      .grow { animation: grow 6s cubic-bezier(.16,1,.3,1) infinite; transform-box: fill-box; transform-origin: left; }
+      @keyframes grow { 0% { transform: scaleX(0); } 70%,100% { transform: scaleX(1); } }
+      .pulse { animation: pulse 2.4s cubic-bezier(.65,0,.35,1) infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes pulse { 50% { opacity: .55; } }
+      @media (prefers-reduced-motion: reduce) { .grow, .pulse { animation: none; } }
+    </style>
+  </defs>
+  <rect width="1280" height="260" fill="#F5F4F1"/>
+
+  <rect width="1280" height="260" fill="url(#grid)" mask="url(#gridmask)"/>
+  <rect x="64" y="44" width="140" height="28" rx="14" fill="url(#glass)" stroke="#fff" stroke-opacity=".9" filter="url(#lift)" /><text x="134" y="62.32" class="mono" font-size="12" fill="#3340F0" text-anchor="middle" letter-spacing="0.6">FEATURE 05 / 12</text>
+  <text x="60" y="150" class="sans" font-size="54" font-weight="200" letter-spacing="-2.4" fill="#20211F">Bulk capture</text>
+  <text x="64" y="188" class="sans" font-size="21" font-weight="300" fill="#5F625F" letter-spacing="-.2">Scrolls the whole library and saves it all with a spreadsheet.</text>
+  <rect x="64" y="214" width="10" height="4" rx="2" transform="translate(0 0)" fill="#20211F" fill-opacity="0.14"/><rect x="82" y="214" width="10" height="4" rx="2" transform="translate(0 0)" fill="#20211F" fill-opacity="0.14"/><rect x="100" y="214" width="10" height="4" rx="2" transform="translate(0 0)" fill="#20211F" fill-opacity="0.14"/><rect x="118" y="214" width="10" height="4" rx="2" transform="translate(0 0)" fill="#20211F" fill-opacity="0.14"/><rect x="136" y="214" width="26" height="4" rx="2" transform="translate(0 0)" fill="#3340F0" fill-opacity="1"/><rect x="154" y="214" width="10" height="4" rx="2" transform="translate(16 0)" fill="#20211F" fill-opacity="0.14"/><rect x="172" y="214" width="10" height="4" rx="2" transform="translate(16 0)" fill="#20211F" fill-opacity="0.14"/><rect x="190" y="214" width="10" height="4" rx="2" transform="translate(16 0)" fill="#20211F" fill-opacity="0.14"/><rect x="208" y="214" width="10" height="4" rx="2" transform="translate(16 0)" fill="#20211F" fill-opacity="0.14"/><rect x="226" y="214" width="10" height="4" rx="2" transform="translate(16 0)" fill="#20211F" fill-opacity="0.14"/><rect x="244" y="214" width="10" height="4" rx="2" transform="translate(16 0)" fill="#20211F" fill-opacity="0.14"/><rect x="262" y="214" width="10" height="4" rx="2" transform="translate(16 0)" fill="#20211F" fill-opacity="0.14"/>
+  <rect x="860" y="36" width="360" height="188" rx="24" fill="url(#glass)" stroke="#fff" stroke-opacity=".9" filter="url(#lift)" />
+  <g transform="translate(890 66)">
+    <text x="0" y="46" class="sans" font-size="48" font-weight="200" letter-spacing="-2" fill="#20211F">58</text>
+    <text x="64" y="26" class="sans" font-size="14" fill="#5F625F" >of ~58</text><text x="64" y="46" class="sans" font-size="14" fill="#5F625F" >ads captured</text>
+    <rect x="0" y="66" width="300" height="6" rx="3" fill="#20211F" fill-opacity=".1"/>
+    <rect x="0" y="66" width="300" height="6" rx="3" fill="url(#bar)" class="grow"/>
+    <text x="0" y="92" class="mono" font-size="12" fill="#8B8E89" >scrolls itself · stops when the list ends</text>
+    <rect x="0.5" y="104.5" width="92" height="22" rx="11" fill="#fff" fill-opacity="0.75" stroke="#20211F" stroke-opacity="0.1"/>
+    <text x="46" y="119.18" class="mono" font-size="11" fill="#20211F" text-anchor="middle">videos</text><rect x="100.5" y="104.5" width="92" height="22" rx="11" fill="#fff" fill-opacity="0.75" stroke="#20211F" stroke-opacity="0.1"/>
+    <text x="146" y="119.18" class="mono" font-size="11" fill="#20211F" text-anchor="middle">images</text><rect x="200.5" y="104.5" width="100" height="22" rx="11" fill="#3340F0" fill-opacity="1" stroke="#20211F" stroke-opacity="0"/>
+    <text x="250" y="119.18" class="mono" font-size="11" fill="#fff" text-anchor="middle">ads.csv</text></g>
+</svg>
