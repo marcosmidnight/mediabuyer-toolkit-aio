@@ -1,0 +1,65 @@
+/*
+ * Sistema visual Meia-Noite — fonte única de tokens.
+ * Vale nas páginas da extensão (:root) e dentro de cada Shadow DOM nas páginas (:host).
+ * Regra: telas usam só estes tokens; nada de cor, raio ou sombra solta no código de cada tela.
+ */
+:root, :host {
+  color-scheme: dark;
+
+  /* tipografia */
+  --font: "AIO Inter Tight", "Inter Tight", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --fs-xs: 11px; --fs-sm: 12px; --fs: 13px; --fs-md: 14px; --fs-lg: 16px; --fs-xl: 22px; --fs-2xl: 28px;
+
+  /* superfícies (do fundo para a frente) */
+  --bg: #09090B;
+  --surface: #111113;
+  --surface-2: #18181B;
+  --surface-3: #222226;
+  --line: #27272B;
+  --line-2: #37373D;
+  --hover: rgba(255, 255, 255, .06);
+  --press: rgba(255, 255, 255, .1);
+
+  /* texto */
+  --ink: #F4F4F1;
+  --ink-2: #A1A1A9;
+  --ink-3: #6B6B73;
+
+  /* marca: Ultramar = ação e seleção; Lima = sucesso/ao vivo */
+  --blue: #3340F0; --blue-hover: #4757F5; --blue-text: #8EA6FF; --blue-soft: rgba(51, 64, 240, .16); --on-blue: #FFFFFF;
+  --lime: #C2ED38; --lime-soft: rgba(194, 237, 56, .12); --on-lime: #1E2600;
+  --ok: #C2ED38; --ok-soft: rgba(194, 237, 56, .12);
+  --warn: #F2B544; --warn-soft: rgba(242, 181, 68, .13);
+  --err: #FF8A80; --err-soft: rgba(229, 72, 77, .14); --err-solid: #E5484D;
+
+  /* forma */
+  --r-xs: 6px; --r-sm: 8px; --r: 10px; --r-lg: 14px; --r-xl: 18px; --r-pill: 999px;
+
+  /*
+   * Vidro: o MESMO material em tudo que aparece sobre o site (barra, menus, avisos, dicas,
+   * botão sobre imagens, painel de captura). Mude aqui e muda em todos.
+   */
+  --glass: linear-gradient(180deg, rgba(36, 36, 42, .62), rgba(16, 16, 20, .56));
+  --glass-blur: blur(20px) saturate(1.7);
+  --glass-line: rgba(255, 255, 255, .16);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 -1px 0 rgba(0, 0, 0, .18), 0 12px 30px -12px rgba(0, 0, 0, .55);
+  --glass-text-shadow: 0 1px 2px rgba(0, 0, 0, .5);
+  /* blocos dentro do vidro (cartões do painel, campos): um véu, não uma cor sólida */
+  --glass-inner: rgba(255, 255, 255, .07);
+  --glass-inner-line: rgba(255, 255, 255, .1);
+  --glass-well: rgba(0, 0, 0, .28);
+
+  /* superfícies sólidas fora do site (popup, configurações) */
+  --float: rgba(17, 17, 20, .97);
+  --float-line: rgba(255, 255, 255, .1);
+  --float-blur: blur(24px) saturate(1.4);
+  --sh-1: 0 1px 2px rgba(0, 0, 0, .45);
+  --sh-float: inset 0 1px 0 rgba(255, 255, 255, .06), 0 16px 40px -14px rgba(0, 0, 0, .7), 0 2px 6px rgba(0, 0, 0, .25);
+
+  /* movimento */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --t: 160ms;
+  --t-slow: 280ms;
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Media buyer toolkit - AIO</title>
+    <link rel="stylesheet" href="../../core/page.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <i data-logo></i>
+        <div class="brand-text"><strong>AIO</strong><span>Media buyer toolkit</span></div>
+      </div>
+      <nav class="seg" data-i18n-attr="aria-label:sections">
+        <button class="tab on" data-tab="images"><i data-icon="image"></i><span data-i18n="images"></span> <span id="iCount" class="badge"></span></button>
+        <button class="tab" data-tab="videos"><i data-icon="video"></i><span data-i18n="videos"></span> <span id="vCount" class="badge"></span></button>
+      </nav>
+      <button id="opts" class="btn ghost icon" data-i18n-attr="title:settings,aria-label:settings"><i data-icon="settings"></i></button>
+    </header>
+
+    <section data-section="images">
+      <div class="toolbar">
+        <label class="selall"><input type="checkbox" id="all" class="check" /><span id="status" class="num" data-i18n="searching"></span></label>
+        <div class="tools">
+          <label class="field-inline" data-i18n-attr="title:minTitle">
+            <span data-i18n="min"></span><input type="number" id="min" min="0" step="10" value="100" class="num" /><span>px</span>
+          </label>
+          <select id="fmt" data-i18n-attr="title:fmtTitle">
+            <option value="original" data-i18n="original"></option>
+            <option value="png">PNG</option>
+            <option value="jpg">JPG</option>
+            <option value="webp">WebP</option>
+          </select>
+          <button id="go" class="btn primary sm" disabled><i data-icon="download"></i><span data-i18n="download"></span></button>
+        </div>
+      </div>
+      <div class="scroll">
+        <div id="grid"></div>
+        <div id="empty" class="empty" hidden><i data-icon="image"></i><strong data-i18n="noImagesHere"></strong><span id="emptyText" data-i18n="noImagesSize"></span></div>
+      </div>
+    </section>
+
+    <section data-section="videos" hidden>
+      <div class="scroll">
+        <div id="vEmpty" class="empty" hidden><i data-icon="video"></i><strong data-i18n="noVideos"></strong><span id="vStatus" data-i18n="noVideosHint"></span></div>
+        <ul id="vList" class="vlist"></ul>
+        <div id="vJobsWrap" class="jobs" hidden>
+          <div class="group-head"><span class="label" data-i18n="downloads"></span><button id="vClear" class="linkbtn" data-i18n="clearDone"></button></div>
+          <ul id="vJobs" class="jlist"></ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bottom" data-credits-mini></footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

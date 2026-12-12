@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Media buyer toolkit - AIO</title>
+    <meta name="manifest.open_in_tab" content="true" />
+    <link rel="stylesheet" href="../../core/page.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="top-in">
+        <div class="brand">
+          <i data-logo></i>
+          <div class="brand-text"><strong>Media buyer toolkit - AIO</strong><span><span data-i18n="settings"></span> · <span id="version" class="num"></span></span></div>
+        </div>
+        <span id="saved" class="saved tag ok" role="status" aria-live="polite"><i data-icon="check"></i><span data-i18n="saved"></span></span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="side" data-i18n-attr="aria-label:sections">
+        <a href="#geral" class="on"><i data-icon="globe"></i><span data-i18n="general"></span></a>
+        <a href="#arquivos"><i data-icon="download"></i><span data-i18n="files"></span></a>
+        <a href="#paginas"><i data-icon="image"></i><span data-i18n="pageButtons"></span></a>
+        <a href="#barra"><i data-icon="camera"></i><span data-i18n="barPrint"></span></a>
+        <a href="#velocidade"><i data-icon="gauge"></i><span data-i18n="speed"></span></a>
+        <a href="#protecao"><i data-icon="shield"></i><span data-i18n="protection"></span></a>
+        <a href="#sobre"><i data-icon="check"></i><span data-i18n="about"></span></a>
+      </nav>
+
+      <main>
+        <section id="geral" class="group">
+          <h2 data-i18n="general"></h2>
+          <div class="card">
+            <div class="row">
+              <div class="txt"><label for="language" data-i18n="language"></label><p data-i18n="languageHint"></p></div>
+              <select id="language" class="w-md"><option value="en">English</option><option value="pt">Português (Brasil)</option><option value="de">Deutsch</option></select>
+            </div>
+          </div>
+        </section>
+
+        <section id="arquivos" class="group">
+          <h2 data-i18n="files"></h2>
+          <div class="card">
+            <div class="row">
+              <div class="txt"><label for="baseFolder" data-i18n="folder"></label><p data-i18n="folderHint"></p></div>
+              <input type="text" id="baseFolder" class="w-md" />
+            </div>
+            <div class="row stack">
+              <div class="txt"><label for="template" data-i18n="fileNames"></label><p data-i18n-html="fileNamesHint"></p></div>
+              <input type="text" id="template" class="mono" />
+            </div>
+            <div class="row">
+              <div class="txt"><label for="saveAs" data-i18n="saveAs"></label><p data-i18n="saveAsHint"></p></div>
+              <input type="checkbox" id="saveAs" class="toggle" />
+            </div>
+            <div class="row">
+              <div class="txt"><label for="jpgQuality" data-i18n="jpgQuality"></label><p data-i18n="jpgQualityHint"></p></div>
+              <input type="number" id="jpgQuality" min="0.1" max="1" step="0.01" class="num w-sm" />
+            </div>
+          </div>
+        </section>
+
+        <section id="paginas" class="group">
+          <h2 data-i18n="pageButtons"></h2>
+          <div class="card">
+            <div class="row">
+              <div class="txt"><label for="hoverEnabled" data-i18n="hover"></label><p data-i18n="hoverHint"></p></div>
+              <input type="checkbox" id="hoverEnabled" class="toggle" />
+            </div>
+            <div class="row">
+              <div class="txt"><label for="minSize" data-i18n="minSize"></label><p data-i18n="minSizeHint"></p></div>
+              <div class="unit"><input type="number" id="minSize" min="0" step="10" class="num w-sm" /><span>px</span></div>
+            </div>
+            <div class="row stack">
+              <div class="txt"><label for="blockedSites" data-i18n="blockedSites"></label><p data-i18n="onePerLine"></p></div>
+              <textarea id="blockedSites" placeholder="google.com"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section id="barra" class="group">
+          <h2 data-i18n="barPrint"></h2>
+          <div class="card">
+            <div class="row">
+              <div class="txt"><label for="dockEnabled" data-i18n="dock"></label><p data-i18n="dockHint"></p></div>
+              <input type="checkbox" id="dockEnabled" class="toggle" />
+            </div>
+            <div class="row">
+              <div class="txt"><label data-i18n="dockPos"></label><p data-i18n="dockPosHint"></p></div>
+              <div class="posgrid" role="radiogroup" data-i18n-attr="aria-label:dockPos">
+                <label data-i18n-attr="title:posTl"><input type="radio" name="dockPosition" value="tl" /><span></span></label>
+                <label data-i18n-attr="title:posTc"><input type="radio" name="dockPosition" value="tc" /><span></span></label>
+                <label data-i18n-attr="title:posTr"><input type="radio" name="dockPosition" value="tr" /><span></span></label>
+                <label data-i18n-attr="title:posMl" class="v"><input type="radio" name="dockPosition" value="ml" /><span></span></label>
+                <i></i>
+                <label data-i18n-attr="title:posMr" class="v"><input type="radio" name="dockPosition" value="mr" /><span></span></label>
+                <label data-i18n-attr="title:posBl"><input type="radio" name="dockPosition" value="bl" /><span></span></label>
+                <label data-i18n-attr="title:posBc"><input type="radio" name="dockPosition" value="bc" /><span></span></label>
+                <label data-i18n-attr="title:posBr"><input type="radio" name="dockPosition" value="br" /><span></span></label>
+              </div>
+            </div>
+            <div class="row">
+              <div class="txt"><label for="shotFormat" data-i18n="shotFormat"></label></div>
+              <select id="shotFormat" class="w-md"><option value="png" data-i18n="png"></option><option value="jpg" data-i18n="jpg"></option></select>
+            </div>
+            <div class="row">
+              <div class="txt"><label for="mobileDevice" data-i18n="mobileDevice"></label></div>
+              <select id="mobileDevice" class="w-md"><option value="iphone">iPhone 15 Pro · Safari</option><option value="android">Pixel 8 · Chrome</option></select>
+            </div>
+            <div class="row stack">
+              <div class="txt"><label for="dockHiddenSites" data-i18n="dockHidden"></label><p data-i18n="onePerLine"></p></div>
+              <textarea id="dockHiddenSites" placeholder="youtube.com"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section id="velocidade" class="group">
+          <h2 data-i18n="speed"></h2>
+          <div class="card">
+            <div class="row">
+              <div class="txt"><label for="speedPageClock" data-i18n="pageClock"></label><p data-i18n="pageClockHint"></p></div>
+              <input type="checkbox" id="speedPageClock" class="toggle" />
+            </div>
+          </div>
+        </section>
+
+        <section id="protecao" class="group">
+          <h2 data-i18n="protection"></h2>
+          <div class="card">
+            <div class="row">
+              <div class="txt"><label for="antiRedirect" data-i18n="antiRedirect"></label><p data-i18n="antiRedirectHint"></p></div>
+              <input type="checkbox" id="antiRedirect" class="toggle" />
+            </div>
+            <div class="row stack">
+              <div class="txt"><label for="redirectAllowSites" data-i18n="redirectAllow"></label><p data-i18n="onePerLine"></p></div>
+              <textarea id="redirectAllowSites"></textarea>
+            </div>
+            <div class="row stack">
+              <div class="txt"><label for="unblockSites" data-i18n="unblocked"></label><p data-i18n="unblockedHint"></p></div>
+              <textarea id="unblockSites"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section id="sobre" class="group">
+          <h2 data-i18n="about"></h2>
+          <div class="card about">
+            <div class="about-head"><i data-logo></i><div><strong>Media buyer toolkit - AIO</strong><p data-i18n="createdBy"></p></div></div>
+            <div data-credits></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

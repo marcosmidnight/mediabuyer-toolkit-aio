@@ -1,0 +1,74 @@
+/* Configurações. Só layout; componentes e campos vêm de core/page.css e core/design/. */
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { min-height: 100vh; }
+
+/* topo */
+.top { position: sticky; top: 0; z-index: 2; height: 64px; border-bottom: 1px solid var(--line); background: rgba(9, 9, 11, .86);
+  backdrop-filter: var(--float-blur); -webkit-backdrop-filter: var(--float-blur); }
+.top-in { display: flex; align-items: center; justify-content: space-between; max-width: 1040px; height: 100%; margin: 0 auto; padding: 0 32px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand .logo { width: 32px; height: 32px; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+.brand-text strong { font-size: var(--fs-lg); font-weight: 600; letter-spacing: -0.015em; }
+.brand-text > span { color: var(--ink-3); font-size: var(--fs-sm); }
+.saved { opacity: 0; transform: translateY(-2px); transition: opacity var(--t) var(--ease), transform var(--t) var(--ease); }
+.saved.show { opacity: 1; transform: none; }
+
+/* colunas */
+.layout { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 48px; max-width: 1040px; margin: 0 auto; padding: 40px 32px 120px; }
+.side { position: sticky; top: 104px; align-self: start; display: flex; flex-direction: column; gap: 2px; }
+.side a { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: var(--r-sm); color: var(--ink-2); font-weight: 500;
+  transition: background var(--t) var(--ease), color var(--t) var(--ease); }
+.side a:hover { background: var(--hover); color: var(--ink); text-decoration: none; }
+.side a.on { background: var(--surface-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.side a .ic { color: var(--ink-3); }
+.side a.on .ic { color: var(--blue-text); }
+
+main { display: flex; flex-direction: column; gap: 40px; max-width: 720px; }
+.group h2 { margin: 0 0 12px 2px; color: var(--ink-3); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+.card { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+
+/* linhas de configuração */
+.row { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; padding: 14px 20px; }
+.row + .row { border-top: 1px solid var(--line); }
+.row.stack { flex-direction: column; align-items: stretch; gap: 10px; }
+.txt { min-width: 0; }
+.txt label { display: block; font-size: var(--fs-md); font-weight: 500; color: var(--ink); cursor: pointer; }
+.txt p { margin: 2px 0 0; color: var(--ink-2); font-size: var(--fs-sm); }
+.row.stack input, .row.stack textarea { width: 100%; }
+.w-sm { width: 96px; }
+.w-md { width: 240px; }
+.mono { font-family: var(--mono); font-size: var(--fs-sm); }
+.unit { display: flex; align-items: center; gap: 8px; color: var(--ink-3); }
+
+/* sobre */
+.about { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.about-head { display: flex; align-items: center; gap: 14px; }
+.about-head .logo { width: 40px; height: 40px; }
+.about-head strong { font-size: var(--fs-md); font-weight: 600; }
+.about-head p { margin: 2px 0 0; color: var(--ink-2); }
+.about .credits { gap: 8px 20px; font-size: var(--fs); }
+
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; padding: 24px 16px 80px; }
+  .side { position: static; flex-direction: row; flex-wrap: wrap; }
+  .top-in { padding: 0 16px; }
+  .w-md { width: 180px; }
+}
+
+/* posição da barra: miniatura da tela 3×3 */
+.posgrid { display: grid; grid-template-columns: repeat(3, 34px); grid-template-rows: repeat(3, 24px); gap: 4px; padding: 6px; flex: none;
+  border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); }
+.posgrid label { position: relative; display: flex; align-items: center; justify-content: center; padding: 3px 4px; border: 1px solid var(--line); border-radius: var(--r-xs);
+  background: var(--surface-2); cursor: pointer; transition: background var(--t) var(--ease), border-color var(--t) var(--ease); }
+.posgrid label:hover { border-color: var(--line-2); }
+.posgrid input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.posgrid span { width: 14px; height: 4px; border-radius: 2px; background: var(--ink-3); pointer-events: none; }
+.posgrid label.v span { width: 4px; height: 12px; }
+.posgrid label:has(input[value^="t"]) { align-items: flex-start; }
+.posgrid label:has(input[value^="b"]) { align-items: flex-end; }
+.posgrid label:has(input[value$="l"]) { justify-content: flex-start; }
+.posgrid label:has(input[value$="r"]) { justify-content: flex-end; }
+.posgrid label:has(input:checked) { background: var(--blue); border-color: var(--blue); }
+.posgrid label:has(input:checked) span { background: #fff; }
+.posgrid label:has(input:focus-visible) { outline: 2px solid var(--blue-text); outline-offset: 2px; }
