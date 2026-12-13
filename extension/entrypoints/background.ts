@@ -121,7 +121,7 @@ async function handle(msg: Msg, sender: { tab?: { id?: number; url?: string; tit
     case 'download-files':
       return downloadFiles(msg.files);
     case 'ig-ad-data':
-      return igAdData(msg.adId, msg.adLink);
+      return igAdData(msg.adId, msg.adLink, msg.mobile);
     case 'video-cancel':
       cancelVideoJob(msg.id);
       return {};

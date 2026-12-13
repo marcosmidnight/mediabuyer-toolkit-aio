@@ -22,6 +22,10 @@ import { ttPathBase } from '@/modules/tiktok/parse';
 import { shotPrepare, shotRestore, shotScroll } from './capture';
 import { getLang } from '@/core/i18n';
 import { t } from './i18n';
+import { onFeedArea } from '@/modules/fb/dom';
+import { getWarm, startWarm, stopWarm } from '@/modules/warm/engine';
+import { NICHE_KEYS, NICHES, WARM_KEY, type WarmState } from '@/modules/warm/plan';
+import { t as tw } from '@/modules/warm/i18n';
 
 const PRESETS = [1, 1.5, 2, 2.5, 3, 4, 8, 12, 16];
 const PRESETS_CLOCK = [20, 50, 100];
@@ -158,6 +162,14 @@ const CSS = `${SHADOW_BASE}
   .div { margin: 0 2px; }
   .tool .badge { top: 1px; right: 1px; }
 }
+
+/* ---------- aquecimento (painel do botão Aquecer) ---------- */
+.chips.niches { grid-template-columns: repeat(2, 1fr); }
+.chips.niches .chip { height: 32px; font-size: var(--fs-sm); font-weight: 500; }
+.warmrow { margin: 0 6px 8px; }
+.warmrow .field { display: flex; width: 100%; }
+.warmrow .field input { flex: 1; width: auto; text-align: left; }
+.warmgo { margin: 0 6px 6px; width: calc(100% - 12px); }
 `;
 
 interface StreamOption {
@@ -197,6 +209,9 @@ export async function startDock() {
         ${tool('shot', 'camera', t('shot'), t('shotTip'))}
         ${tool('vid', 'video', t('video'), t('videoTip'))}
         ${tool('mob', 'mobile', t('mobile'), t('mobileTip'))}
+        <div class="div fb" hidden></div>
+        ${tool('warm', 'flame', t('warm'), t('warmTip'))}
+        ${tool('ads', 'target', t('ads'), t('adsTip'))}
         <div class="div"></div>
         <div class="speed">
           <button class="step down" type="button" data-tip="${t('slower')}" aria-label="${t('slower')}">${icon('minus')}</button>
@@ -226,6 +241,8 @@ export async function startDock() {
   const speedBox = $<HTMLDivElement>('.speed');
   const rateBtn = $<HTMLButtonElement>('.rate');
   const miniRate = $<HTMLSpanElement>('.mini-rate');
+  const warmBtn = $<HTMLButtonElement>('.warm');
+  const adsBtn = $<HTMLButtonElement>('.ads');
 
   // A barra só aparece se estiver ligada; o pedido de redirecionamento aparece sempre.
   let redirectCard: HTMLElement | null = null;
@@ -579,6 +596,106 @@ export async function startDock() {
     mount();
   });
 
+  // ---------- Facebook: aquecimento e anúncios ----------
+  // Só fazem sentido no feed e nas buscas; a Biblioteca tem interface própria.
+  const fbArea = onFeedArea();
+  let warmState: WarmState | null = null;
+  let warmNote = '';
+
+  function showWarm() {
+    const run = !!warmState?.running;
+    warmBtn.classList.toggle('on', run);
+    warmBtn.querySelector('.lbl')!.textContent = run ? t('warmStop') : t('warm');
+    warmBtn.querySelector('.badge')?.remove();
+    if (run && warmState) warmBtn.insertAdjacentHTML('beforeend', `<b class="badge num">${warmState.step + 1}</b>`);
+    warmBtn.dataset.tip = run ? warmNote || t('warmRunning') : t('warmTip');
+  }
+  function showAds() {
+    adsBtn.classList.toggle('on', settings.adSpotlight);
+    adsBtn.dataset.tip = settings.adSpotlight ? t('adsOnTip') : t('adsTip');
+  }
+
+  function warmPop() {
+    head(t('warmNiche'));
+    let chosen = settings.warmNiche;
+
+    const row = document.createElement('div');
+    row.className = 'warmrow';
+    row.innerHTML = '<label class="field"><input type="text" spellcheck="false"></label>';
+    const input = row.querySelector('input') as HTMLInputElement;
+    input.placeholder = tw('customPlaceholder');
+
+    const chips = document.createElement('div');
+    chips.className = 'chips niches';
+    const paint = () => chips.querySelectorAll<HTMLElement>('.chip').forEach((c) => c.classList.toggle('on', c.dataset.k === chosen));
+    for (const k of NICHE_KEYS) {
+      const c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'chip';
+      c.dataset.k = k;
+      c.textContent = tw(NICHES[k].labelKey as Parameters<typeof tw>[0]);
+      c.addEventListener('click', () => {
+        chosen = k;
+        input.value = '';
+        paint();
+      });
+      chips.appendChild(c);
+    }
+    pop.appendChild(chips);
+
+    input.addEventListener('input', () => {
+      if (input.value.trim()) {
+        chosen = '';
+        paint();
+      }
+    });
+    pop.appendChild(row);
+
+    const go = document.createElement('button');
+    go.type = 'button';
+    go.className = 'btn primary warmgo';
+    go.innerHTML = `${icon('flame')}<span></span>`;
+    go.querySelector('span')!.textContent = t('warmStart');
+    const fire = () => {
+      const custom = input.value.trim();
+      if (!custom && !chosen) return;
+      closePop();
+      if (!custom) void saveSettings({ warmNiche: chosen });
+      status(t('warmStarted'), 'ok');
+      void startWarm(custom || chosen, !!custom);
+    };
+    go.addEventListener('click', fire);
+    input.addEventListener('keydown', (e) => e.key === 'Enter' && fire());
+    pop.appendChild(go);
+    paint();
+  }
+
+  warmBtn.addEventListener('click', (e) => {
+    if (warmState?.running) {
+      void stopWarm();
+      status(t('warmStopped'), 'ok');
+      return;
+    }
+    openPop(e.currentTarget as HTMLElement, warmPop);
+  });
+  adsBtn.addEventListener('click', () => {
+    const on = !settings.adSpotlight;
+    void saveSettings({ adSpotlight: on });
+    status(on ? t('adsOn') : t('adsOff'), 'ok');
+  });
+  document.addEventListener('aio-warm-note', (e) => {
+    const d = (e as CustomEvent<{ note: string; step: number; total: number }>).detail;
+    warmNote = d.total > 0 ? `${t('warmStep', { n: d.step, total: d.total })} · ${d.note}` : d.note;
+    showWarm();
+  });
+  browser.storage.onChanged.addListener((ch, area) => {
+    if (area !== 'local' || !ch[WARM_KEY]) return;
+    const was = warmState?.running;
+    warmState = (ch[WARM_KEY].newValue as WarmState | null) ?? null;
+    if (was && !warmState?.running) status(t('warmDone'), 'ok');
+    showWarm();
+  });
+
   // ---------- mais ----------
   $('.more').addEventListener('click', (e) =>
     openPop(e.currentTarget as HTMLElement, () => {
@@ -665,6 +782,7 @@ export async function startDock() {
     }
     showUnblock();
     showRedirect();
+    showAds();
     mount();
   });
 
@@ -672,6 +790,13 @@ export async function startDock() {
   setCollapsed(!!(await browser.storage.local.get('dockCollapsed')).dockCollapsed, false);
   showUnblock();
   showRedirect();
+  // Aquecer e Anúncios só aparecem no Facebook.
+  for (const el of [warmBtn, adsBtn, $<HTMLElement>('.div.fb')]) el.hidden = !fbArea;
+  if (fbArea) {
+    warmState = await getWarm();
+    showWarm();
+    showAds();
+  }
   mount();
   void refreshVideos();
   void send<{ ok: boolean; active: boolean; device: string }>({ type: 'mobile-state' })

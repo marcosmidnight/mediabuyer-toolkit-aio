@@ -39,6 +39,10 @@ export interface Settings {
   redirectAllowSites: string[];
   /** Sites com botão direito, copiar, atalhos e DevTools desbloqueados. */
   unblockSites: string[];
+  /** No feed do Facebook: apaga os posts orgânicos e detalha os anúncios. */
+  adSpotlight: boolean;
+  /** Último nicho usado no aquecimento, para a barra já abrir nele. */
+  warmNiche: string;
 }
 
 export const DEFAULTS: Settings = {
@@ -59,6 +63,8 @@ export const DEFAULTS: Settings = {
   antiRedirect: true,
   redirectAllowSites: [],
   unblockSites: [],
+  adSpotlight: false,
+  warmNiche: 'marketing',
 };
 
 export async function getSettings(): Promise<Settings> {

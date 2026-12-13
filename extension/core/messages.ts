@@ -24,7 +24,7 @@ export type Msg =
   | { type: 'video-download-self'; key: string; variant?: string }
   | { type: 'adlib-download-one'; ad: AdRecord; videos: boolean; images: boolean; covers: boolean }
   | { type: 'download-files'; files: { url: string; pathBase: string; ext?: string }[] }
-  | { type: 'ig-ad-data'; adId?: string; adLink?: string }
+  | { type: 'ig-ad-data'; adId?: string; adLink?: string; mobile?: boolean }
   | { type: 'page-shot'; mode: 'full' | 'visible' }
   | { type: 'open-options' }
   | { type: 'tt-download'; urls: string[]; pathBase: string; label: string }

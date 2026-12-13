@@ -2,6 +2,7 @@
 
 <img src="assets/hero.svg" alt="Media buyer toolkit · AIO: the media buyer’s kit, inside Chrome" width="100%">
 
+<a href="#whats-new">What’s new</a> ·
 <a href="#install">Install</a> ·
 <a href="#platforms">Platforms</a> ·
 <a href="#real-world-tests">Real-world tests</a> ·
@@ -12,12 +13,29 @@
 
 ---
 
-A Chrome extension that puts a media buyer’s daily tools in one place: download creatives and VSLs, analyze the Meta Ad Library, take full-page screenshots, open sites as a phone and speed up videos.
+A Chrome extension that puts a media buyer’s daily tools in one place: download creatives and VSLs, analyze the Meta Ad Library, spot ads in the Facebook feed, take full-page screenshots, open sites as a phone and speed up videos.
 
 - No account, no subscription, no server: everything runs in the browser and goes straight to `Downloads/AIO/`.
 - Interface in **English** (default), **Portuguese** and **German**. Change it in Settings › General.
 
 <p align="center"><img src="assets/screen-page.png" alt="A page with the download button over an image and the AIO bar at the bottom" width="820"></p>
+
+---
+
+## What’s new
+
+<img src="assets/update-2026-12-13.svg" alt="Update · December 13, 2026 · v0.2: Facebook ads, in the feed" width="100%">
+
+**v0.2 · December 13, 2026: Facebook ads.**
+
+- **Ad spotlight.** A new **Ads** button on the bar (Facebook only) fades organic posts to 50% gray and leaves the ads untouched, so the sponsored posts stand out while you scroll.
+- **Every ad gets its links.** A bar on top of each ad shows the Ad Library link, the ad’s own link, the landing page and the advertiser’s Facebook page. Each one copies with a click.
+- **No clicking through menus.** The ad ID comes from the data Facebook already loads with the feed, so AIO doesn’t open the "Why am I seeing this ad?" panel or touch the post. If the data is ambiguous, the field stays empty rather than showing the wrong ad.
+- **Copy all** puts the whole row on the clipboard in the same columns as the Instagram copier, so both networks land in the same spreadsheet.
+- **Profile warm-up (beta).** A **Warm up** button on the bar (Facebook only) browses a niche for you, so the feed starts serving that niche’s ads.
+- **Instagram:** the landing page lookup now also reads Facebook’s new external-link warning page.
+
+[Facebook ads ↓](#facebook-ads) · [Profile warm-up ↓](#profile-warm-up)
 
 ---
 
@@ -41,7 +59,7 @@ To update: run `npm run build`, click reload on the extension’s card and reloa
 
 ## Platforms
 
-Current version (0.1):
+Current version (0.2, December 13, 2026):
 
 | Platform | Support |
 |---|---|
@@ -50,7 +68,9 @@ Current version (0.1):
 | **Meta Ad Library** | ✅ Per-ad X-ray, downloads and bulk capture with a spreadsheet |
 | **Instagram** | ✅ Photos, videos, carousels and ad data |
 | **TikTok** | ✅ Original video, no watermark |
-| **Facebook** (feed, posts, Reels) | ❌ Not supported yet |
+| **Facebook** (feed ads) | ✅ Ad spotlight, Ad Library link, ad link, landing page and advertiser page **New in 0.2** |
+| **Facebook** (profile warm-up) | 🧪 Beta **New in 0.2** |
+| **Facebook** (organic posts, Reels downloads) | ❌ Not supported yet |
 | **Threads** | ❌ Not supported yet |
 | **X (Twitter)** | ❌ Not supported yet |
 | **YouTube** and DRM-protected video | ⛔ Out of scope |
@@ -72,6 +92,10 @@ Run with the current version on live pages, nothing staged.
 **51-minute VSL: downloaded in ~40 seconds and watched at 16×.** VTurb player (HLS). Result: a 51:35 MP4, 290 MB, video and audio merged without re-encoding.
 
 <p align="center"><img src="assets/real-vsl-16x.jpg" alt="Live VSL playing at 16× with the AIO download progress toast" width="820"></p>
+
+**Facebook feed ad: every link, no menus opened.** Ad spotlight on, live feed. The bar filled in the Ad Library link, the ad’s permalink, the landing page and the advertiser’s page straight from the feed data.
+
+<p align="center"><img src="assets/real-facebook-ad-bar.png" alt="AIO bar on a live Facebook feed ad with Ad Library, ad link, landing page, Facebook page and Copy all" width="692"></p>
 
 <table>
 <tr>
@@ -151,6 +175,33 @@ Fields without a link become `X`. To find the landing page, AIO follows the ad�
 
 A translucent glass bar in any of 8 screen positions (upright on the sides). Collapse it or hide it per site.
 
+<a id="facebook-ads"></a>
+<img src="assets/feature-13-facebook-ads.svg" alt="13 · Facebook ads: organic posts fade out, every ad shows its links." width="100%">
+
+On Facebook, the bar gets an **Ads** button. Turn it on and organic posts fade to 50% gray (they stay that way on hover), while ads keep their color and get a bar on top:
+
+| Row | Content |
+|---|---|
+| Ad Library | The ad itself in the Meta Ad Library |
+| Ad link | The ad’s permalink (post or Reel) |
+| Landing page | The ad’s outbound link (Facebook’s `l.php` redirect) |
+| Facebook page | The advertiser’s page, `profile.php?id=` included |
+
+The icon on each row copies that link. **Copy all** copies one tab-separated row in the same order as the Instagram copier: date, Ad Library, advertiser page, empty, ad link, landing page. Fields that aren’t available become `X`.
+
+The ad ID is read from the data Facebook already sends with the feed, so nothing gets clicked or opened. When a field can’t be matched to exactly one ad, it stays empty instead of guessing. Posts opened in a popup are left alone.
+
+<a id="profile-warm-up"></a>
+<img src="assets/feature-14-warmup.svg" alt="14 · Profile warm-up (beta): teach the feed which niche’s ads to show you." width="100%">
+
+**Beta.** Facebook picks the ads you see from what your profile consumes. **Warm up** on the bar picks a niche (spirituality, weight loss, digital marketing, relationships, finance, health, or one you type) and runs a short session on its own: it searches the niche, reads posts, reacts to the ones that match and follows related pages, mixed with visits to the general feed. After that, the feed starts showing that niche’s ads, which you can then read with the Ads spotlight.
+
+<p align="center"><img src="assets/real-facebook-warmup.png" alt="Warm up panel on the AIO bar with niche options and Start warming" width="258"></p>
+
+The bar shows the current step and what was done (posts and reactions); **Stop** ends it at any time. Built-in niches search in Portuguese; for another market, type your own terms in "Other niche…".
+
+> ⚠️ Warm-up acts on your logged-in account: the likes and follows are real. Automated activity goes against Facebook’s terms and may get an account flagged, so use a profile you can afford to lose, not your personal or ad account.
+
 ### Also included
 
 | | |
@@ -217,6 +268,8 @@ npm run zip      # package for distribution
 | `modules/video/` | Network detection, HLS and DASH parsers, video and audio merge into MP4 |
 | `modules/adlib/` | Ad Library. Meta’s internal format is handled in `parse.ts`: if Meta changes something, the fix goes there |
 | `modules/instagram/`, `modules/tiktok/` | Post parsing and best-quality selection |
+| `modules/fb/`, `modules/fbads/` | Facebook feed: post containers, ad detection and the ad spotlight. The feed data is read by `entrypoints/fb-hook.content.ts` and parsed in `fbads/harvest.ts`: if Facebook changes its payload, the fix goes there |
+| `modules/warm/` | Profile warm-up (beta): niche list and step plan (`plan.ts`) and the in-page engine (`engine.ts`) |
 | `modules/dock/`, `modules/shot/` | The bar (8 positions) and full-page screenshots |
 | `modules/speed/`, `modules/guard/`, `modules/mobile/` | Speed, unlock, anti-redirect and mobile mode |
 | `public/` | Icons, the Inter Tight font and `_locales/` (extension name and description) |
